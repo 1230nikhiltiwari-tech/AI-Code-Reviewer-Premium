@@ -1,0 +1,14 @@
+name: CodeSentinel Quality Gate
+on:
+  push:
+  pull_request:
+jobs:
+  codesentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run CodeSentinel quality and secret gate
+        run: python scripts/codesentinel_gate.py . --min-score 70 --max-critical 0 --max-high 0

@@ -1,14 +1,15 @@
 public class BadCode {
-    String password = "admin123";
 
-    public static void main(String[] args) throws Exception {
-        System.out.println("debug");
-        Runtime.getRuntime().exec(args[0]);
-        ObjectInputStream stream = null; // TODO: replace unsafe serialization
+    public static void main(String[] args) {
+
+        String password = "admin123";
+
+        System.out.println("Starting application");
+
         try {
-            throw new Exception("x");
+            int x = 10 / 0;
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Something went wrong");
         }
     }
 }
